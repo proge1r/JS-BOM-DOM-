@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BOM && DOM tasks</title>
+    <style>
+        body {
+            padding: 20px;
+        }
+/* ---------------- 1. Trackbar -------------------- */
+        #track {
+            width: 600px;
+            height: 20px;
+            background: #d7d7d7;
+            position: relative;
+        }
+        #thumb{
+            width: 30px;
+            height: 30px;
+            background: #ff0000;
+            position: absolute;
+            top: -5px;
+            left: 0;
+            cursor: pointer;
+        }
+        .trackbar{
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+/* ---------------- 2 -------------------- */
+        #gallery {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 10vh;
+        }
+
+        #gallery img {
+            width: 200px;
+            height: 200px;
+        }
+
+        #gallery button {
+            background: none;
+            border: none;
+            font-size: 40px;
+            cursor: pointer;
+            padding: 15px;
+            color: red;
+        }
+
+        #gallery button:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+/* ---------------- 3 -------------------- */
+        .info-item {
+            border: 1px solid rgb(206, 206, 206);
+            margin-bottom: 8px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .info-header {
+            width: 100%;
+            text-align: center;
+            padding: 12px 16px;
+            background: rgb(241, 241, 241); 
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .info-header[aria-expanded="true"]{
+            background-color:  rgb(230, 230, 230);
+        }
+        .info-panel {
+            padding: 0 16px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease, padding 0.25s ease;
+            font-size: 20px;
+        }
+        .info-panel.open{
+            padding: 12px 16px;
+            max-height: 500px;
+        }
+
+/* ---------------- 4 -------------------- */
+        .news-item{
+            border: 1px solid rgb(192, 192, 192);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            background: rgb(247, 247, 247);
+        }
+        .loader{
+            text-align: center;
+            padding: 20px;
+            color: rgb(119, 119, 119);
+        }
+        .no-more{
+            text-align: center;
+            color: rgb(153, 153, 153);
+            padding: 15px;
+        }
+        #news-wrapper {
+            width: 500px;
+            height: 300px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            overflow-y: auto;
+            margin-bottom: 30px;
+        }
+
+/* ---------------- 5 -------------------- */
+        .form-wrapper {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 80px;
+            padding: 5px;
+            font-size: 16px;
+        }
+        #generate {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #calendar {
+            margin-top: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 300px;
+            text-align: center;
+        }
+        th, td {
+            border: 1px solid rgb(153, 153, 153);
+            padding: 8px;
+            height: 35px;
+        }
+        th {
+            background-color: rgb(238, 238, 238);
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        // 2
+        function updateButtons() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === images.length -1;
+        }
+        //4
+        function addNews(){
+            if(index >= newsArray.length) return;
+            
+            const div = document.createElement("div");
+            div.className = "news-item";
+            div.textContent = newsArray[index];
+            container.appendChild(div);
+            index++;
+        }
+    </script>
+</head>
+<body>
+<!-- ---------------- 1. Trackbar -------------------- -->
+    <div class="trackbar">
+        <div id="track">
+            <div id ="thumb"></div>
+        </div>
+    </div>
+    <br>
+
+<!-- ---------------- 2. Gallery -------------------- -->
+    <div id="gallery">
+        <button id="prev">←</button>
+        <img id="image" src="">
+        <button id="next">→</button>
+    </div>
+    <br><br><br><br><br>
+
+<!-- ---------------- 3 -------------------- -->
+    <div class= "info-item">
+        <button class="info-header" aria-expanded="false">What is book "Change your thoughts change your life" about?</button>
+        <div class="info-panel" hidden>
+            <p>Change Your Thoughts – Change Your Life (2007) by Wayne W. Dyer is a powerful book that explores the transformative potential of changing our thoughts. Here's why it's worth reading: Packed with wisdom and insights, it guides readers in shifting their mindset to create positive change in every aspect of their lives.</p>
+        </div>
+    </div>
+
+    <div class= "info-item">
+        <button class="info-header" aria-expanded="false">What is the book "Create your own future" about?</button>
+        <div class="info-panel" hidden>
+            <p>The book "Create Your Own Future" by Brian Tracy is about self-empowerment and mastering the 12 critical factors of unlimited success to take control of your personal and professional life. It provides practical, actionable advice, a framework of success principles, and strategies for developing a proactive mindset, improving productivity, and achieving your goals faster by creating your own "luck" through consistent action. </p>
+        </div>
+    </div>
+
+    <div class= "info-item">
+        <button class="info-header" aria-expanded="false">What is book "Eat That Frog" about?</button>
+        <div class="info-panel" hidden>
+            <p>The central concept is to tackle the most challenging tasks first, symbolized as “eating the frog,” in order to boost productivity. Tracy emphasizes setting clear goals, breaking them into manageable tasks, and using techniques like the Pomodoro Technique and the ABCDE method.</p>
+        </div>
+    </div>
+
+<!-- ---------------- 4 -------------------- -->
+    <div id="news-wrapper">
+        <h1>News</h1>
+        <div id="news-container"></div>
+        <div id="loader" class="loader" hidden>Loading...</div>
+    </div>
+
+<!-- ---------------- 5 -------------------- -->
+    <div class="form-wrapper">
+        <label>Year: <input type="number" id="year" placeholder="2025"></label>
+        <label>Month: <input type="number" id="month" placeholder="1-12"></label>
+        <button id="generate">Generate</button>
+    </div>
+
+    <div id="calendar"></div>
+    <script>
+/* ---------------- 1. Trackbar -------------------- */
+        const track = document.getElementById("track");
+        const thumb = document.getElementById("thumb");
+        let isDragging= false;
+
+        thumb.addEventListener("mousedown", ()=>{
+            isDragging=true;
+        });
+
+        document.addEventListener("mouseup", ()=>{
+            isDragging=false;
+        });
+
+        document.addEventListener("mousemove", (event)=>{
+            if (!isDragging) return;
+            const trackRect = track.getBoundingClientRect();
+            let newLeft = event.clientX - trackRect.left;
+
+            const min =0;
+            const max = track.offsetWidth- thumb.offsetWidth;
+            if (newLeft < min){ newLeft = min };
+            if (newLeft > max) newLeft = max;
+
+            thumb.style.left = newLeft + "px";
+        });
+
+/* ---------------- 2 -------------------- */
+        const images = [
+            "1.jpg",
+            "2.jpg",
+            "3.jpg"
+        ];
+        let currentIndex = 0;
+        const image = document.getElementById("image");
+        const prevBtn = document.getElementById("prev");
+        const nextBtn = document.getElementById("next");
+
+        image.src = images[currentIndex];
+
+        prevBtn.onclick = function(){
+            currentIndex--;
+            image.src = images[currentIndex];
+            updateButtons();
+        }
+
+        nextBtn.onclick = function(){
+            currentIndex++;
+            image.src = images[currentIndex];
+            updateButtons();
+        }
+
+        updateButtons();
+
+/* ---------------- 3 -------------------- */
+        document.addEventListener("DOMContentLoaded", function(){
+            const headers = document.querySelectorAll(".info-header");
+
+            headers.forEach(header => {
+                header.addEventListener("click", function() {
+                    const isOpen = this.getAttribute("aria-expanded") === "true";
+
+                    headers.forEach(h => {
+                        h.setAttribute("aria-expanded", "false");
+                        const panel = h.nextElementSibling;
+                        panel.classList.remove("open");
+                        panel.setAttribute("hidden", "");
+                    });
+
+                    if(!isOpen){
+                        this.setAttribute("aria-expanded", "true");
+                        const panel = this.nextElementSibling;
+                        panel.classList.add("open");
+                        panel.removeAttribute("hidden");
+                    }
+                });
+            });
+        });
+
+/* ---------------- 4 -------------------- */
+        const newsArray = [
+            "David Szalay won the prestigious Booker Prize for his novel Flesh.",
+            "Omar El Akkad's debut nonfiction work won the U.S. National Book Award.",
+            "Souvankham Thammavongsa was awarded the $100K Giller Prize for her novel Pick a Colour.",
+            "Gonzalo Celorio won Spain's prestigious Cervantes Prize for his lifetime's work in literature.",
+            "The Artist by Lucy Steeds was named Waterstones book of the year.",
+            "David Szalay won the prestigious Booker Prize for his novel Flesh.",
+            "Omar El Akkad's debut nonfiction work won the U.S. National Book Award.",
+            "Souvankham Thammavongsa was awarded the $100K Giller Prize for her novel Pick a Colour.",
+            "Gonzalo Celorio won Spain's prestigious Cervantes Prize for his lifetime's work in literature.",
+            "The Artist by Lucy Steeds was named Waterstones book of the year."
+        ];
+
+        let index = 0;
+        isLoading = false;
+
+        const container = document.getElementById("news-container");
+        const loader = document.getElementById("loader");
+        const wrapper = document.getElementById("news-wrapper");
+
+
+        addNews();
+        addNews();
+        addNews();
+        
+        wrapper.addEventListener("scroll", ()=>{
+            if(isLoading) return;
+            if (index >= newsArray.length) return;
+
+            const atBottom = wrapper.scrollTop + wrapper.clientHeight >= wrapper.scrollHeight-10;
+
+            if(atBottom){
+                isLoading = true;
+                loader.hidden = false;
+                
+                setTimeout(()=>{
+                    addNews();
+                    loader.hidden =true;
+                    isLoading = false;
+
+                    if (index >= newsArray.length){
+                        const end  = document.createElement("div");
+                        end.className = "no-more";
+                        end.textContent = "No more news"
+                        container.appendChild(end);
+                    }
+                },700)
+            }
+        }, {passive: true });
+
+/* ---------------- 5 -------------------- */
+        function generateCalendar() {
+            const year = Number(document.getElementById("year").value);
+            const month = Number(document.getElementById("month").value) - 1; 
+
+            if (isNaN(year) || isNaN(month) || month < 0 || month > 11) {
+                alert("Enter valid month (1–12) and year!");
+                return;
+            }
+
+            const calendarDiv = document.getElementById("calendar");
+            calendarDiv.innerHTML = ""; 
+
+            const monthName = new Date(year, month).toLocaleString("en", { month: "long" });
+
+            const title = document.createElement("h2");
+            title.textContent = `${monthName} ${year}`;
+            calendarDiv.appendChild(title);
+
+            const table = document.createElement("table");
+            const headerRow = document.createElement("tr");
+            const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+            weekdays.forEach(day => {
+                const th = document.createElement("th");
+                th.textContent = day;
+                headerRow.appendChild(th);
+            });
+
+            table.appendChild(headerRow);
+
+
+
+            //first day of the month
+            let firstDay = new Date(year, month, 1).getDay();
+            if (firstDay === 0) firstDay = 7;
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            let row = document.createElement("tr");
+
+            for (let i = 1; i < firstDay; i++) {
+                row.appendChild(document.createElement("td"));
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const td = document.createElement("td");
+                td.textContent = day;
+                row.appendChild(td);
+
+                if ((firstDay - 1 + day) % 7 === 0) {
+                    table.appendChild(row);
+                    row = document.createElement("tr");
+                }
+            }
+            table.appendChild(row);
+            calendarDiv.appendChild(table);
+        }
+        document.getElementById("generate").onclick = generateCalendar;
+    </script>
+</body>
+</html>
+
+<!--
+Задание 1
+    Создайте HTML-страницу с трекбаром. Предоставьте пользователю возможность изменять положение синего указателя.
+Задание 2
+    Создайте HTML-страницу с галереей.
+    Одновременно на экране отображается 1 изображение и 2 кнопки: Назад и Вперед .
+    При нажатии на кнопки изображения следует переключаться в указанном порядке.
+    Если следующее/предыдущее изображение не будет, то соответствующую кнопку необходимо блокировать.
+    Сохраните изображение в предварительно подготовленном массиве.
+Задание 3
+    Создайте HTML-страницу с блоками информации, открываемыми кликом по заголовку.
+    Одновременно может быть развернут только один блок информации.
+Задание 4
+    Создайте HTML-страницу с новостями.
+    Необходимо отлавливать момент, когда скролл будет доходить до конца страницы и дополнять список новостями.
+    Новости для дополнения сохраните в заранее подготовленном массиве.
+    Облегченный вариант: вместо отлавливания того момента, когда скролл дойдет до конца страницы, используйте кнопку в конце списка новостей.
+Задание 5
+    Создайте страницу HTML, на которой пользователь может ввести номер месяца и год, и получить календарь на указанный месяц.
+    Календарь можно генерировать с помощью таблицы. Первый день недели всегда должен быть понедельник.
+-->
